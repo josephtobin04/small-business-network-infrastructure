@@ -1,1 +1,123 @@
+# Small Business Network Infrastructure
 
+**Author:** Joe Tobin  
+**Environment:** Cisco Packet Tracer  
+**Organization:** Northstar Technologies (Simulated)
+
+## Project Overview
+
+This project demonstrates the design, implementation, security, and troubleshooting of a simulated small business network.
+
+The infrastructure supports separate employee, IT, and server networks while providing centralized network services, external connectivity, and access control restrictions.
+
+The objective was to develop practical networking and cybersecurity skills applicable to enterprise IT environments.
+
+## Technologies Implemented
+
+- Cisco IOS
+- IPv4 addressing and subnetting
+- VLAN segmentation
+- IEEE 802.1Q trunking
+- Router-on-a-Stick inter-VLAN routing
+- DHCP
+- DNS
+- HTTP services
+- Network Address Translation (NAT)
+- Port Address Translation (PAT)
+- Standard and extended Access Control Lists (ACLs)
+- ICMP-based network diagnostics
+
+## Network Architecture
+
+The network consists of eight devices:
+
+- One Cisco 1941 edge router
+- One Cisco 2960 core switch
+- Four employee and IT workstations
+- One internal server
+- One simulated external server
+
+## IP Addressing and VLAN Design
+
+| VLAN | Department | Subnet | Default Gateway |
+==================================================
+| 10 | Employees | 192.168.10.0/24 | 192.168.10.1 |
+| 20 | IT | 192.168.20.0/24 | 192.168.20.1 |
+| 30 | Servers | 192.168.30.0/24 | 192.168.30.1 |
+
+The simulated external network uses 203.0.113.0/24.
+
+## Network Services
+
+- Centralized DHCP for employee and IT workstations
+- Static addressing for infrastructure and servers
+- Internal DNS resolution
+- Company intranet hosted at intranet.northstar.test
+- PAT allowing all three internal subnets to share a simulated external IP address
+
+## Security Implementation
+
+An extended inbound ACL was implemented on the employee VLAN's router subinterface.
+
+The security policy restricts employee traffic toward IT workstations while preserving essential network services.
+
+A specific ICMP echo-reply exception allows IT personnel to initiate diagnostic pings toward employee workstations.
+
+This implementation demonstrates network segmentation, basic access control, and least-privilege principles.
+
+## Troubleshooting
+
+### Incident 01 — Missing DHCP Binding
+
+The router initially displayed only three DHCP bindings despite four configured workstations.
+
+**Resolution:** Inspected the affected workstation's network configuration, released its DHCP lease, and requested a new lease.
+
+**Verification:** All four DHCP bindings appeared following remediation.
+
+**Root cause:** Undetermined.
+
+### Incident 02 — IT Diagnostic Traffic Blocked
+
+Following ACL implementation, IT workstations could not successfully ping employee workstations.
+
+**Root cause:** A missing ICMP echo-reply permit entry caused return traffic to match the deny rule.
+
+**Resolution:** Inserted the required permit entry before the deny rule using ACL sequence numbering.
+
+**Verification:** IT-initiated pings succeeded while employee-initiated pings toward IT remained blocked.
+
+## Validation Results
+
+| Test | Result |
+=============================================
+| Employee-to-employee connectivity | Passed |
+| Employee-to-IT restriction | Passed |
+| IT diagnostic connectivity | Passed |
+| Internal server connectivity | Passed |
+| Simulated external connectivity | Passed |
+| DNS resolution | Passed |
+| Internal website accessibility | Passed |
+| DHCP address assignment | Passed |
+| NAT/PAT translation | Passed |
+| ACL configuration verification | Passed |
+
+All ten final acceptance tests met their expected outcomes.
+
+## Skills Demonstrated
+
+- Network infrastructure design
+- Cisco router and switch configuration
+- Network segmentation
+- Network service administration
+- Network security policy implementation
+- Systematic technical troubleshooting
+- Configuration auditing
+- Regression testing
+- Technical documentation
+
+## Project Limitations
+
+This infrastructure was developed in Cisco Packet Tracer as an educational simulation rather than a production deployment.
+
+The implemented ACL provides stateless IPv4 filtering and is not a replacement for a stateful enterprise firewall. The external network uses reserved documentation addresses to simulate external connectivity.
