@@ -40,7 +40,7 @@ The network consists of eight devices:
 ## IP Addressing and VLAN Design
 
 | VLAN | Department | Subnet | Default Gateway |
-==================================================
+|---|---|---|---|
 | 10 | Employees | 192.168.10.0/24 | 192.168.10.1 |
 | 20 | IT | 192.168.20.0/24 | 192.168.20.1 |
 | 30 | Servers | 192.168.30.0/24 | 192.168.30.1 |
@@ -90,7 +90,7 @@ Following ACL implementation, IT workstations could not successfully ping employ
 ## Validation Results
 
 | Test | Result |
-=============================================
+|---|---|
 | Employee-to-employee connectivity | Passed |
 | Employee-to-IT restriction | Passed |
 | IT diagnostic connectivity | Passed |
