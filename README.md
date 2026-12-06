@@ -5,6 +5,14 @@
 **Organization:** Northstar Technologies (Simulated)
 
 ## Project Overview
+## Project Resources
+
+| Resource | Description |
+| --- | --- |
+| [Packet Tracer Simulation](packet-tracer/) | Download and inspect the network simulation |
+| [Router Configuration](configurations/R1-EDGE.txt) | Cisco 1941 IOS configuration |
+| [Switch Configuration](configurations/SW1-CORE.txt) | Cisco 2960 IOS configuration |
+| [Implementation Screenshots](screenshots/) | Configuration and security testing evidence |
 
 This project demonstrates the design, implementation, security, and troubleshooting of a simulated small business network.
 
