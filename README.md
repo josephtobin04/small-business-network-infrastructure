@@ -123,3 +123,68 @@ All ten final acceptance tests met their expected outcomes.
 This infrastructure was developed in Cisco Packet Tracer as an educational simulation rather than a production deployment.
 
 The implemented ACL provides stateless IPv4 filtering and is not a replacement for a stateful enterprise firewall. The external network uses reserved documentation addresses to simulate external connectivity.
+---
+
+## Implementation Evidence
+
+### VLAN Segmentation
+
+Configured three separate VLANs for employees, IT personnel, and internal servers.
+
+![VLAN Configuration](screenshots/vlan-configuration.png)
+
+### 802.1Q Trunking
+
+Configured a trunk link supporting VLANs 10, 20, and 30.
+
+![Trunk Configuration](screenshots/trunk-configuration.png)
+
+### Router Interface Configuration
+
+Implemented router-on-a-stick using dedicated subinterfaces.
+
+![Router Interfaces](screenshots/router-interfaces.png)
+
+### Routing Table
+
+Verified routing across all internal networks and the simulated external network.
+
+![Routing Table](screenshots/routing-table.png)
+
+### DHCP Services
+
+Verified successful automatic IP address assignment for all four workstations.
+
+![DHCP Bindings](screenshots/dhcp-bindings.png)
+
+### NAT/PAT Implementation
+
+Verified translation of internal private IPv4 addresses to a shared simulated external address.
+
+![NAT Translations](screenshots/nat-translations.png)
+
+### Internal Company Intranet
+
+Implemented internal DNS and HTTP services for Northstar Technologies.
+
+![Company Intranet](screenshots/company-intranet.png)
+
+### Network Security
+
+Implemented extended ACLs to restrict unauthorized employee traffic toward the IT department.
+
+![Security ACL](screenshots/security-acl.png)
+
+### Security Testing
+
+#### Permitted Traffic: IT to Employee
+
+IT personnel can successfully perform diagnostic pings toward employee workstations.
+
+![Permitted Traffic](screenshots/security-permitted.png)
+
+#### Denied Traffic: Employee to IT
+
+Employee-initiated pings toward IT workstations are successfully blocked.
+
+![Denied Traffic](screenshots/security-denied.png)
