@@ -29,6 +29,8 @@ The objective was to develop practical networking and cybersecurity skills appli
 
 ## Network Architecture
 
+<img width="653" height="764" alt="image" src="https://github.com/user-attachments/assets/026a6b5c-8895-4274-98a7-8a838b50eee2" />
+
 The network consists of eight devices:
 
 - One Cisco 1941 edge router
