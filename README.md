@@ -75,6 +75,7 @@ A specific ICMP echo-reply exception allows IT personnel to initiate diagnostic 
 
 This implementation demonstrates network segmentation, basic access control, and least-privilege principles.
 
+
 ## Troubleshooting
 
 ### Incident 01 — Missing DHCP Binding
