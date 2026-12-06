@@ -75,7 +75,6 @@ A specific ICMP echo-reply exception allows IT personnel to initiate diagnostic 
 
 This implementation demonstrates network segmentation, basic access control, and least-privilege principles.
 
-
 ## Troubleshooting
 
 ### Incident 01 — Missing DHCP Binding
@@ -132,6 +131,7 @@ All ten final acceptance tests met their expected outcomes.
 This infrastructure was developed in Cisco Packet Tracer as an educational simulation rather than a production deployment.
 
 The implemented ACL provides stateless IPv4 filtering and is not a replacement for a stateful enterprise firewall. The external network uses reserved documentation addresses to simulate external connectivity.
+
 ---
 
 ## Implementation Evidence
